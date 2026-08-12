@@ -158,6 +158,7 @@ module Capistrano
             end
 
             parser.on(
+              '-A',
               '--no-asset-precompilation',
               'Skip asset precompilation during deployment',
             ) do

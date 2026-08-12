@@ -85,7 +85,7 @@ This script can be used to deploy this app to remote servers.
     -h, --help                       Prints this help
     -b, --branch=BRANCH              Deploy the code from the passed Git branch
         --no-migrations              Do not carry out migrations
-        --no-asset-precompilation    Skip asset precompilation during deployment
+    -A  --no-asset-precompilation    Skip asset precompilation during deployment
 ```
 
 ### Example of commands

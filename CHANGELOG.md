@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+## [0.7.0] - 12.08.2026
+
+- Add `-A` alias to `--no-asset-precompilation` CLI flag
+
 ## [0.6.0] - 11.05.2026
 
 - Expose CLI arguments through `DeploymentStats#args`

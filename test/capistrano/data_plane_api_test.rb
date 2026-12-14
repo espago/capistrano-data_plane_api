@@ -56,7 +56,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
             backend: backend.name,
             name:    server.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         assert_equal 'ready', response.body['admin_state']
 
@@ -68,7 +68,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
             backend: backend.name,
             name:    server.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         assert_equal 'drain', response.body['admin_state']
       end
@@ -85,7 +85,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
             backend: backend.name,
             name:    server.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         assert_equal 'ready', response.body['admin_state']
 
@@ -98,7 +98,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
             backend: backend.name,
             name:    server.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         assert_equal 'ready', response.body['admin_state']
       end
@@ -115,7 +115,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
             backend: backend.name,
             name:    server.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         assert_equal 'ready', response.body['admin_state']
 
@@ -127,7 +127,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
             backend: backend.name,
             name:    server.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         assert_equal 'drain', response.body['admin_state']
       end
@@ -144,7 +144,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
             backend: backend.name,
             name:    server.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         assert_equal 'ready', response.body['admin_state']
 
@@ -157,7 +157,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
             backend: backend.name,
             name:    server.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         assert_equal 'ready', response.body['admin_state']
       end
@@ -175,7 +175,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
             backend: backend.name,
             name:    server.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         assert_equal 'ready', response.body['admin_state']
 
@@ -187,7 +187,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
             backend: backend.name,
             name:    server.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         assert_equal 'maint', response.body['admin_state']
       end
@@ -205,7 +205,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
             backend: backend.name,
             name:    server.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         assert_equal 'drain', response.body['admin_state']
 
@@ -217,7 +217,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
             backend: backend.name,
             name:    server.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         assert_equal 'ready', response.body['admin_state']
       end
@@ -243,7 +243,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
           ::DataPlaneApi::Server.get_runtime_settings(
             backend: backend.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         # confirm that only one server is configured in this HAProxy backend
         assert_equal 1, response.body.length
@@ -257,7 +257,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
             backend: backend.name,
             name:    server.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         assert_equal 'ready', response.body['admin_state']
       end
@@ -271,7 +271,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
           ::DataPlaneApi::Server.get_runtime_settings(
             backend: backend.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         # confirm that only one server is configured in this HAProxy backend
         assert_equal 1, response.body.length
@@ -285,7 +285,7 @@ class Capistrano::DataPlaneApiTest < ::TestCase
             backend: backend.name,
             name:    server.name,
             config:  @api_config,
-          )
+          ) #: as !nil
 
         assert_equal 'drain', response.body['admin_state']
       end

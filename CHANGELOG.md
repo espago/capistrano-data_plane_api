@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [0.8.0] - 14.12.2026
+
+- Drop support for Ruby 3.2 and 3.3
+- Adjust the gem to work with json >=3
+- require `data_plane_api` greater than `0.3`
+
 ## [0.7.0] - 12.08.2026
 
 - Add `-A` alias to `--no-asset-precompilation` CLI flag

@@ -14,13 +14,10 @@
 # Contains code which implements a subset of the
 # HAProxy Data Plane API.
 #
-# source://data_plane_api//lib/data_plane_api/version.rb#3
-# Contains code which implements a subset of the
+# pkg:gem/data_plane_api#lib/data_plane_api/version.rb:3
 module DataPlaneApi
   class << self
-    # : { (Configuration) -> void } -> Configuration
-    #
-    # source://data_plane_api//lib/data_plane_api.rb#17
+    # pkg:gem/data_plane_api#lib/data_plane_api.rb:17
     sig do
       params(
         block: T.proc.params(arg0: ::DataPlaneApi::Configuration).void
@@ -30,209 +27,191 @@ module DataPlaneApi
   end
 end
 
-# source://data_plane_api//lib/data_plane_api.rb#13
+# pkg:gem/data_plane_api#lib/data_plane_api.rb:13
 DataPlaneApi::CONFIG = T.let(T.unsafe(nil), DataPlaneApi::Configuration)
 
 # Stores configuration options for the HAProxy Data Plane API.
 #
-# source://data_plane_api//lib/data_plane_api/configuration.rb#10
+# pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:10
 class DataPlaneApi::Configuration
-  # : (String | URI::Generic | nil, bool, bool, String?, String?, Logger?, Integer?, Configuration?) -> void
-  #
   # @param global: whether this object is used as a global store of settings
   # @param basic_user: Basic Auth username.
   # @param basic_password: Basic Auth password.
-  # @return [Configuration] a new instance of Configuration
   #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#36
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:36
+  sig do
+    params(
+      url: T.nilable(T.any(::String, ::URI::Generic)),
+      global: T::Boolean,
+      mock: T::Boolean,
+      basic_user: T.nilable(::String),
+      basic_password: T.nilable(::String),
+      logger: T.nilable(::Logger),
+      timeout: T.nilable(::Integer),
+      parent: T.nilable(::DataPlaneApi::Configuration)
+    ).void
+  end
   def initialize(url: T.unsafe(nil), global: T.unsafe(nil), mock: T.unsafe(nil), basic_user: T.unsafe(nil), basic_password: T.unsafe(nil), logger: T.unsafe(nil), timeout: T.unsafe(nil), parent: T.unsafe(nil)); end
 
   # Basic Auth password.
-  # : -> String?
   #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#91
-  # Basic Auth password.
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:91
   sig { returns(T.nilable(::String)) }
   def basic_password; end
 
   # Basic Auth password.
-  # : String?
   #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#18
-  def basic_password=(_arg0); end
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:18
+  sig { params(basic_password: T.nilable(::String)).returns(T.nilable(::String)) }
+  def basic_password=(basic_password); end
 
   # Basic Auth username.
-  # : -> String?
   #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#83
-  # Basic Auth username.
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:83
   sig { returns(T.nilable(::String)) }
   def basic_user; end
 
   # Basic Auth username.
-  # : String?
   #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#15
-  def basic_user=(_arg0); end
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:15
+  sig { params(basic_user: T.nilable(::String)).returns(T.nilable(::String)) }
+  def basic_user=(basic_user); end
 
-  # : -> Faraday::Connection
-  #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#64
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:64
   sig { returns(::Faraday::Connection) }
   def connection; end
 
-  # : -> void
-  #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#69
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:69
   sig { void }
   def freeze; end
 
   # Whether this object is used as a global store of settings
   #
-  # : bool
-  #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#30
-  # Whether this object is used as a global store of settings
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:30
   sig { returns(T::Boolean) }
   def global; end
 
-  # : -> Logger?
-  #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#98
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:98
   sig { returns(T.nilable(::Logger)) }
   def logger; end
 
-  # : Logger?
-  #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#20
-  def logger=(_arg0); end
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:20
+  sig { params(logger: T.nilable(::Logger)).returns(T.nilable(::Logger)) }
+  def logger=(logger); end
 
-  # : -> bool?
+  # Do not make HTTP requests, just log them
   #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#112
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:112
+  sig { returns(T.nilable(T::Boolean)) }
   def mock; end
 
   # Do not make HTTP requests, just log them
   #
-  # : bool
-  #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#26
-  def mock=(_arg0); end
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:26
+  sig { params(mock: T::Boolean).returns(T::Boolean) }
+  def mock=(mock); end
 
-  # : -> bool
-  #
-  # @return [Boolean]
-  #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#119
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:119
+  sig { returns(T::Boolean) }
   def mock?; end
 
-  # : -> Configuration?
-  #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#124
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:124
   sig { returns(T.nilable(::DataPlaneApi::Configuration)) }
   def parent; end
 
-  # : -> Integer?
-  #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#105
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:105
   sig { returns(T.nilable(::Integer)) }
   def timeout; end
 
-  # : Integer?
-  #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#22
-  def timeout=(_arg0); end
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:22
+  sig { params(timeout: T.nilable(::Integer)).returns(T.nilable(::Integer)) }
+  def timeout=(timeout); end
 
-  # : -> (String | URI::Generic | nil)
-  #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#75
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:75
   sig { returns(T.nilable(T.any(::String, ::URI::Generic))) }
   def url; end
 
-  # : String | URI::Generic | nil
-  #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#12
-  def url=(_arg0); end
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:12
+  sig { params(url: T.nilable(T.any(::String, ::URI::Generic))).returns(T.nilable(T.any(::String, ::URI::Generic))) }
+  def url=(url); end
 
   private
 
-  # : -> Faraday::Connection
-  #
-  # source://data_plane_api//lib/data_plane_api/configuration.rb#134
+  # pkg:gem/data_plane_api#lib/data_plane_api/configuration.rb:134
   # Faraday 1.x compatibility
   sig { returns(::Faraday::Connection) }
   def build_connection; end
 end
 
-# source://data_plane_api//lib/data_plane_api.rb#11
+# pkg:gem/data_plane_api#lib/data_plane_api.rb:11
 class DataPlaneApi::Error < ::StandardError; end
 
 # Wraps endpoints regarding HAProxy servers.
 #
-# source://data_plane_api//lib/data_plane_api/server.rb#8
+# pkg:gem/data_plane_api#lib/data_plane_api/server.rb:8
 module DataPlaneApi::Server
   class << self
-    # : (String?, String?, Configuration?) -> Faraday::Response?
-    #
     # @param backend: Name of the backend
     # @param name: Name of the server whose settings will be returned.
     #   If `nil` then an array of settings of all servers under the passed `backend`
     #   will be returned.
     #
-    # source://data_plane_api//lib/data_plane_api/server.rb#18
+    # pkg:gem/data_plane_api#lib/data_plane_api/server.rb:18
     sig do
       params(
         backend: T.nilable(::String),
         name: T.nilable(::String),
         config: T.nilable(::DataPlaneApi::Configuration)
-      ).returns(::Faraday::Response)
+      ).returns(T.nilable(::Faraday::Response))
     end
     def get_runtime_settings(backend:, name: T.unsafe(nil), config: T.unsafe(nil)); end
 
-    # : (String?, String?, Hash[top, top], Configuration?) -> Faraday::Response?
-    #
     # @param backend: Name of the backend
     # @param name: Name of the server whose transient settings should be updated.
-    # @raise [::ArgumentError]
     #
-    # source://data_plane_api//lib/data_plane_api/server.rb#34
+    # pkg:gem/data_plane_api#lib/data_plane_api/server.rb:34
     sig do
       params(
         backend: T.nilable(::String),
         name: T.nilable(::String),
         settings: T::Hash[T.anything, T.anything],
         config: T.nilable(::DataPlaneApi::Configuration)
-      ).returns(::Faraday::Response)
+      ).returns(T.nilable(::Faraday::Response))
     end
     def update_transient_settings(backend:, name:, settings:, config: T.unsafe(nil)); end
 
     private
 
-    # : (String, Faraday::Request, Faraday::Response?, Logger?) -> void
-    #
-    # source://data_plane_api//lib/data_plane_api/server.rb#73
+    # pkg:gem/data_plane_api#lib/data_plane_api/server.rb:82
+    sig do
+      params(
+        url: ::String,
+        request: ::Faraday::Request,
+        response: T.nilable(::Faraday::Response),
+        logger: T.nilable(::Logger)
+      ).void
+    end
     def log_communication(url, request, response, logger:); end
 
-    # : (Symbol, String | Pathname, Configuration) { (Faraday::Request) -> void } -> Faraday::Response?
-    #
-    # source://data_plane_api//lib/data_plane_api/server.rb#52
+    # pkg:gem/data_plane_api#lib/data_plane_api/server.rb:52
     sig do
       params(
         method: ::Symbol,
         path: T.any(::Pathname, ::String),
         config: ::DataPlaneApi::Configuration,
+        json: T::Boolean,
         block: T.proc.params(arg0: ::Faraday::Request).void
-      ).returns(::Faraday::Response)
+      ).returns(T.nilable(::Faraday::Response))
     end
-    def send_request(method:, path:, config:, &block); end
+    def send_request(method:, path:, config:, json: T.unsafe(nil), &block); end
   end
 end
 
-# source://data_plane_api//lib/data_plane_api/server.rb#9
+# pkg:gem/data_plane_api#lib/data_plane_api/server.rb:9
 DataPlaneApi::Server::ADMIN_STATES = T.let(T.unsafe(nil), Set)
 
-# source://data_plane_api//lib/data_plane_api/server.rb#10
+# pkg:gem/data_plane_api#lib/data_plane_api/server.rb:10
 DataPlaneApi::Server::OPERATIONAL_STATES = T.let(T.unsafe(nil), Set)
 
-# source://data_plane_api//lib/data_plane_api/version.rb#4
+# pkg:gem/data_plane_api#lib/data_plane_api/version.rb:4
 DataPlaneApi::VERSION = T.let(T.unsafe(nil), String)

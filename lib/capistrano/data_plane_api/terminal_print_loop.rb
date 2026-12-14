@@ -18,7 +18,6 @@ module Capistrano
         #: (?interval: Integer) { (String) -> Object } -> void
         def call(interval: 2, &_block)
           previous_line_count = 0
-          previous_max_line_length = 0
           loop do
             content = ::String.new
             yielded = yield(content)
@@ -33,7 +32,6 @@ module Capistrano
               max_line_length = line.length if line.length > max_line_length
             end
             previous_line_count = line_count
-            previous_max_line_length = max_line_length
 
             puts(content)
             sleep(interval)

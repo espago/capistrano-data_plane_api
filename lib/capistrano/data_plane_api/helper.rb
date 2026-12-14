@@ -21,13 +21,13 @@ module Capistrano
 
       #: -> bool
       def no_haproxy?
-        no_haproxy = ::ENV['NO_HAPROXY']
+        no_haproxy = ::ENV.fetch('NO_HAPROXY', nil)
         !no_haproxy.nil? && !no_haproxy.empty?
       end
 
       #: -> bool
       def force_haproxy?
-        force_haproxy = ::ENV['FORCE_HAPROXY']
+        force_haproxy = ::ENV.fetch('FORCE_HAPROXY', nil)
         !force_haproxy.nil? && !force_haproxy.empty?
       end
 

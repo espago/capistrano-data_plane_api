@@ -27,7 +27,7 @@ module Capistrano
     class NoSuchBackendError < Error; end
     class NoBackendForThisStageError < Error; end
 
-    COLORS = T.let(::Pastel.new, T.untyped) # rubocop:disable Sorbet/ForbidTUntyped
+    COLORS = ::Pastel.new #: untyped
 
     class << self
       #: -> Configuration
@@ -106,6 +106,11 @@ module Capistrano
             config:   conf,
           )
 
+        if response.nil?
+          raise UpdateServerStateError,
+                'HAProxy mutation failed! No response.'
+        end
+
         unless response.status.between?(200, 299) && response.body['admin_state'] == 'drain'
           raise UpdateServerStateError,
                 "HAProxy mutation failed! Couldn't set server's `admin_state` to `drain`."
@@ -143,6 +148,11 @@ module Capistrano
             config:   conf,
           )
 
+        if response.nil?
+          raise UpdateServerStateError,
+                'HAProxy mutation failed! No response.'
+        end
+
         unless response.status.between?(200, 299) && response.body['admin_state'] == 'maint'
           raise UpdateServerStateError,
                 "HAProxy mutation failed! Couldn't set server's `admin_state` to `drain`."
@@ -177,6 +187,11 @@ module Capistrano
             config:   conf,
           )
 
+        if response.nil?
+          raise UpdateServerStateError,
+                'HAProxy mutation failed! No response.'
+        end
+
         unless response.status.between?(200, 299) &&
                response.body['admin_state'] == 'ready' &&
                response.body['operational_state'] == 'up'
@@ -207,7 +222,7 @@ module Capistrano
       # @raise [NoSuchBackendError] There is no backend with this name.
       #: (Symbol | String) -> Configuration::Backend
       def find_backend(backend_name)
-        backend = configuration.backends&.find { _1.name == backend_name }
+        backend = configuration.backends&.find { it.name == backend_name }
         if backend.nil?
           raise NoSuchBackendError,
                 'There is no HAProxy backend with this name! ' \
@@ -226,14 +241,14 @@ module Capistrano
       #   is the HAProxy backend config
       #: (Symbol | String) -> [Configuration::Server, Configuration::Backend]
       def find_server_and_backend(deployment_stage)
-        haproxy_server = T.let(nil, T.nilable(Configuration::Server))
+        haproxy_server = nil #: Configuration::Server?
         deployment_stage_str = deployment_stage.to_s
 
         # find the HAProxy backend that the
         # current deployment target is a part of
         haproxy_backend =
           configuration.backends&.each do |backend|
-            haproxy_server = backend.servers&.find { _1.stage == deployment_stage_str }
+            haproxy_server = backend.servers&.find { it.stage == deployment_stage_str }
             break backend if haproxy_server
           end
 
@@ -259,6 +274,12 @@ module Capistrano
           backend: backend_name.to_s,
           config:  conf,
         )
+
+        if response.nil?
+          raise QueryError,
+                'HAProxy query failed! No response.'
+        end
+
         unless response.status.between?(200, 299)
           raise QueryError,
                 "HAProxy query failed! Couldn't fetch servers' states"
@@ -281,6 +302,11 @@ module Capistrano
           name:    server_name.to_s,
           config:  conf,
         )
+        if response.nil?
+          raise QueryError,
+                'HAProxy query failed! No response.'
+        end
+
         unless response.status.between?(200, 299)
           raise QueryError,
                 "HAProxy query failed! Couldn't fetch server's state"
@@ -295,7 +321,7 @@ module Capistrano
       def validate_backend_state(haproxy_backend, haproxy_server)
         response = get_backend_servers_settings(T.must(haproxy_backend.name))
 
-        server_statuses = T.let(response.body, T::Array[T::Hash[String, T.untyped]]) # rubocop:disable Sorbet/ForbidTUntyped
+        server_statuses = response.body #: Array[Hash[String, untyped]]
         # check if there are any servers other than this one that are `ready` and `up`
         other_servers_ready = server_statuses.any? do |server_status|
           server_status['admin_state'] == 'ready' &&
@@ -303,7 +329,7 @@ module Capistrano
             server_status['name'] != haproxy_server.name
         end
 
-        unless other_servers_ready # rubocop:disable Style/GuardClause
+        unless other_servers_ready
           raise NoOtherServerReadyError,
                 'No other server is `ready`' \
                 "in this backend `#{haproxy_backend.name}`"

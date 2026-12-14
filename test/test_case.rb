@@ -20,7 +20,7 @@ class TestCase < ::Minitest::Test
       *class_module_path(self),
       name_of_test,
     ].map { |el| to_snakecase(el) }
-      .join('/')
+     .join('/')
   end
 
   # Returns an array containing constants under which the passed class (or instance of it) has been defined.

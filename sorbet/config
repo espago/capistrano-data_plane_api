@@ -1,6 +1,7 @@
 --dir
 .
 --enable-experimental-rbs-comments
+--parser=prism
 --ignore=tmp/
 --ignore=vendor/
 --ignore=rbi/capistrano-data_plane_api.rbi

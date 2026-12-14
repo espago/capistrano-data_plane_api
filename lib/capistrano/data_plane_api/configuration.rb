@@ -9,7 +9,7 @@ require 'shale'
 
 require_relative 'type'
 
-::Dir[::File.expand_path('configuration/*.rb', __dir__)].each { require _1 }
+::Dir[::File.expand_path('configuration/*.rb', __dir__)].each { require it }
 
 module Capistrano
   module DataPlaneApi

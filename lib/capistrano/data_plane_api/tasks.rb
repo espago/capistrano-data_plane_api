@@ -3,8 +3,8 @@
 require 'rake'
 require 'capistrano/data_plane_api/deploy'
 
-namespace :data_plane_api do # rubocop:disable Metrics/BlockLength
-  namespace :server do # rubocop:disable Metrics/BlockLength
+namespace :data_plane_api do
+  namespace :server do
     desc "Set the server's admin state to DRAIN through the HAProxy Data Plane API"
     task :set_drain do
       on roles :web do

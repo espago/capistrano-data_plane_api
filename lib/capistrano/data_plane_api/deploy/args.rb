@@ -14,10 +14,10 @@ module Capistrano
         PRINTABLE_ENV_VARS = %w[BRANCH NO_MIGRATIONS NO_ASSET_PRECOMPILATION].freeze
 
         #: (?Array[untyped]?) -> instance
-        def self.parse(options = nil) # rubocop:disable Metrics/MethodLength, Style/ClassMethodsDefinitions
+        def self.parse(options = nil) # rubocop:disable Style/ClassMethodsDefinitions
           args = new
 
-          opt_parser = ::OptionParser.new do |parser| # rubocop:disable Metrics/BlockLength
+          opt_parser = ::OptionParser.new do |parser|
             parser.banner = <<~BANNER
               Usage: bin/deploy [options]
 
@@ -248,7 +248,7 @@ module Capistrano
         def humanized_deploy_command(stage = nil)
           result = ::String.new
           PRINTABLE_ENV_VARS.each do |env_var_name|
-            next unless (value = ::ENV[env_var_name])
+            next unless (value = ::ENV.fetch(env_var_name, nil))
 
             result << "#{env_var_name}=#{value} "
           end
@@ -262,7 +262,7 @@ module Capistrano
           public_send(key)
         end
 
-        #: (Symbol | String, Object) -> Object
+        #: (Symbol | String, Object) -> void
         def []=(key, val)
           public_send("#{key}=", val)
         end

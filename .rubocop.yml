@@ -2,7 +2,13 @@ inherit_gem:
   rubocop-espago: sorbet.yml
 
 AllCops:
-  TargetRubyVersion: 3.2
+  TargetRubyVersion: 3.4
 
 Naming/FileName:
+  Enabled: false
+
+Style/HashLookupMethod:
+  Enabled: false
+
+Sorbet/ForbidTHelpers:
   Enabled: false

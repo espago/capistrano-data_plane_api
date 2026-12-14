@@ -5,68 +5,78 @@
 # Please instead update this file by running `bin/tapioca gem shale-builder`.
 
 
-# source://shale-builder//lib/shale/builder/version.rb#3
+# pkg:gem/shale-builder#lib/shale/builder/version.rb:3
 module Shale; end
 
-# source://shale-builder//lib/shale/attribute.rb#7
+# pkg:gem/shale-builder#lib/shale/attribute.rb:7
 class Shale::Attribute
   # Contains the documentation comment for the shale attribute
   # in a Ruby String.
   #
-  # source://shale-builder//lib/shale/attribute.rb#24
+  # pkg:gem/shale-builder#lib/shale/attribute.rb:27
   sig { returns(T.nilable(T::Array[::Symbol])) }
   def aliases; end
 
   # Contains the documentation comment for the shale attribute
   # in a Ruby String.
   #
-  # source://shale-builder//lib/shale/attribute.rb#24
-  def aliases=(_arg0); end
+  # pkg:gem/shale-builder#lib/shale/attribute.rb:27
+  sig { params(aliases: T.nilable(T::Array[::Symbol])).returns(T.nilable(T::Array[::Symbol])) }
+  def aliases=(aliases); end
 
-  # source://shale-builder//lib/shale/attribute.rb#27
+  # pkg:gem/shale-builder#lib/shale/attribute.rb:30
   sig { returns(T::Array[::Symbol]) }
   def all_names; end
 
+  # pkg:gem/shale-builder#lib/shale/attribute.rb:17
+  sig { returns(T.untyped) }
+  def builder; end
+
+  # pkg:gem/shale-builder#lib/shale/attribute.rb:17
+  sig { params(builder: T.untyped).returns(T.untyped) }
+  def builder=(builder); end
+
   # Returns `true` if the attribute is handled by a shale builder.
   #
-  #
-  # source://shale-builder//lib/shale/attribute.rb#45
+  # pkg:gem/shale-builder#lib/shale/attribute.rb:48
   sig { returns(T::Boolean) }
   def builder?; end
 
   # Contains the documentation comment for the shale attribute
   # in a Ruby String.
   #
-  # source://shale-builder//lib/shale/attribute.rb#19
+  # pkg:gem/shale-builder#lib/shale/attribute.rb:22
   sig { returns(T.nilable(::String)) }
   def doc; end
 
   # Contains the documentation comment for the shale attribute
   # in a Ruby String.
   #
-  # source://shale-builder//lib/shale/attribute.rb#19
-  def doc=(_arg0); end
+  # pkg:gem/shale-builder#lib/shale/attribute.rb:22
+  sig { params(doc: T.nilable(::String)).returns(T.nilable(::String)) }
+  def doc=(doc); end
 
   # Returns `true` if the attribute is handled by a shale mapper.
   #
-  #
-  # source://shale-builder//lib/shale/attribute.rb#38
+  # pkg:gem/shale-builder#lib/shale/attribute.rb:41
   sig { returns(T::Boolean) }
   def mapper?; end
 
-  # source://shale-builder//lib/shale/attribute.rb#14
+  # pkg:gem/shale-builder#lib/shale/attribute.rb:14
   sig { returns(T.untyped) }
   def return_type; end
 
-  # source://shale-builder//lib/shale/attribute.rb#14
-  def return_type=(_arg0); end
+  # pkg:gem/shale-builder#lib/shale/attribute.rb:14
+  sig { params(return_type: T.untyped).returns(T.untyped) }
+  def return_type=(return_type); end
 
-  # source://shale-builder//lib/shale/attribute.rb#11
+  # pkg:gem/shale-builder#lib/shale/attribute.rb:11
   sig { returns(T.untyped) }
   def setter_type; end
 
-  # source://shale-builder//lib/shale/attribute.rb#11
-  def setter_type=(_arg0); end
+  # pkg:gem/shale-builder#lib/shale/attribute.rb:11
+  sig { params(setter_type: T.untyped).returns(T.untyped) }
+  def setter_type=(setter_type); end
 end
 
 # It's meant to be included in subclasses of `Shale::Mapper`
@@ -100,8 +110,7 @@ end
 #           end
 #       end
 #
-#
-# source://shale-builder//lib/shale/builder/version.rb#4
+# pkg:gem/shale-builder#lib/shale/builder/version.rb:4
 module Shale::Builder
   requires_ancestor { Object }
 
@@ -110,8 +119,7 @@ module Shale::Builder
   # Returns an array of shale values
   # that have been assigned.
   #
-  #
-  # source://shale-builder//lib/shale/builder.rb#217
+  # pkg:gem/shale-builder#lib/shale/builder.rb:240
   sig { returns(T::Array[::Shale::Builder::Value]) }
   def attribute_values; end
 
@@ -119,22 +127,21 @@ module Shale::Builder
   # within this shale builder object and all of its sub-builders.
   # Attributes that aren't defined are ignored.
   #
-  #
-  # source://shale-builder//lib/shale/builder.rb#229
+  # pkg:gem/shale-builder#lib/shale/builder.rb:252
   sig { params(context: T.untyped).void }
   def inject_context(**context); end
 
   class << self
     # Gets called after including this module in a module or class.
     #
-    # source://shale-builder//lib/shale/builder.rb#57
+    # pkg:gem/shale-builder#lib/shale/builder.rb:57
     sig { params(mod: ::Module).void }
     def included(mod); end
 
     # Prepares the received module or class
     # for dynamic method definition.
     #
-    # source://shale-builder//lib/shale/builder.rb#65
+    # pkg:gem/shale-builder#lib/shale/builder.rb:65
     sig { params(mod: ::Module).void }
     def prepare_mod(mod); end
   end
@@ -142,23 +149,21 @@ end
 
 # Class methods provided by `Shale::Builder`
 #
-# @abstract Subclasses must implement the `abstract` methods below.
-#
-# source://shale-builder//lib/shale/builder.rb#73
+# pkg:gem/shale-builder#lib/shale/builder.rb:73
 module Shale::Builder::ClassMethods
   extend T::Generic
 
   abstract!
 
-  has_attached_class!
+  has_attached_class!(:out)
 
   # Create an alias for the getter and setter of an attribute.
   #
-  # source://shale-builder//lib/shale/builder.rb#159
+  # pkg:gem/shale-builder#lib/shale/builder.rb:182
   sig { params(new_name: ::Symbol, old_name: ::Symbol).void }
   def alias_attribute(new_name, old_name); end
 
-  # source://shale-builder//lib/shale/builder.rb#106
+  # pkg:gem/shale-builder#lib/shale/builder.rb:106
   sig do
     params(
       name: T.any(::String, ::Symbol),
@@ -168,100 +173,104 @@ module Shale::Builder::ClassMethods
       doc: T.nilable(::String),
       return_type: T.untyped,
       setter_type: T.untyped,
+      builder: T.untyped,
       kwargs: ::Object,
       block: T.nilable(T.proc.void)
     ).void
   end
-  def attribute(name, shale_mapper, collection: T.unsafe(nil), default: T.unsafe(nil), doc: T.unsafe(nil), return_type: T.unsafe(nil), setter_type: T.unsafe(nil), **kwargs, &block); end
+  def attribute(name, shale_mapper, collection: T.unsafe(nil), default: T.unsafe(nil), doc: T.unsafe(nil), return_type: T.unsafe(nil), setter_type: T.unsafe(nil), builder: T.unsafe(nil), **kwargs, &block); end
 
-  # @abstract
-  #
-  # source://shale-builder//lib/shale/builder.rb#103
+  # pkg:gem/shale-builder#lib/shale/builder.rb:103
   sig { abstract.returns(T::Hash[::Symbol, ::Shale::Attribute]) }
   def attributes; end
 
-  # @yield [body]
-  #
-  # source://shale-builder//lib/shale/builder.rb#92
+  # pkg:gem/shale-builder#lib/shale/builder.rb:92
   sig { params(_block: T.proc.params(arg0: T.attached_class).void).returns(T.attached_class) }
   def build(&_block); end
 
   # Returns a hash of shale attributes that are handled by a shale builder.
   # The result gets memoized.
   #
-  #
-  # source://shale-builder//lib/shale/builder.rb#196
+  # pkg:gem/shale-builder#lib/shale/builder.rb:219
   sig { returns(T::Hash[::Symbol, ::Shale::Attribute]) }
   def builder_attributes; end
 
   # Returns a hash of shale attributes that are handled by a shale builder.
   # Always constructs a new hash.
   #
-  #
-  # source://shale-builder//lib/shale/builder.rb#204
+  # pkg:gem/shale-builder#lib/shale/builder.rb:227
   sig { returns(T::Hash[::Symbol, ::Shale::Attribute]) }
   def builder_attributes!; end
 
   # Contains overridden getter methods for attributes
   # with complex types (so that they accept a block for building)
   #
-  # source://shale-builder//lib/shale/builder.rb#89
+  # pkg:gem/shale-builder#lib/shale/builder.rb:89
   sig { returns(::Module) }
   def builder_methods_module; end
 
-  # source://shale-builder//lib/shale/builder.rb#81
+  # pkg:gem/shale-builder#lib/shale/builder.rb:147
+  sig { params(name: T.any(::String, ::Symbol), builder: T.untyped).void }
+  def def_collection_getter(name, builder); end
+
+  # pkg:gem/shale-builder#lib/shale/builder.rb:138
+  sig { params(name: T.any(::String, ::Symbol), builder: T.untyped, collection: T::Boolean).void }
+  def def_getter(name, builder, collection); end
+
+  # pkg:gem/shale-builder#lib/shale/builder.rb:162
+  sig { params(name: T.any(::String, ::Symbol), builder: T.untyped).void }
+  def def_regular_getter(name, builder); end
+
+  # pkg:gem/shale-builder#lib/shale/builder.rb:81
   sig { params(subclass: ::Class).void }
   def inherited(subclass); end
 
   # Returns a hash of shale attributes that are handled by a shale mapper.
   # The result gets memoized.
   #
-  #
-  # source://shale-builder//lib/shale/builder.rb#178
+  # pkg:gem/shale-builder#lib/shale/builder.rb:201
   sig { returns(T::Hash[::Symbol, ::Shale::Attribute]) }
   def mapper_attributes; end
 
   # Returns a hash of shale attributes that are handled by a shale mapper.
   # Always constructs a new hash.
   #
-  #
-  # source://shale-builder//lib/shale/builder.rb#186
+  # pkg:gem/shale-builder#lib/shale/builder.rb:209
   sig { returns(T::Hash[::Symbol, ::Shale::Attribute]) }
   def mapper_attributes!; end
 
-  # @abstract
-  #
-  # source://shale-builder//lib/shale/builder.rb#100
+  # pkg:gem/shale-builder#lib/shale/builder.rb:100
   sig { abstract.params(props: T.anything).returns(T.attached_class) }
   def new(**props); end
 end
 
-# source://shale-builder//lib/shale/builder.rb#50
+# pkg:gem/shale-builder#lib/shale/builder.rb:50
 Shale::Builder::S = Shale::Type
 
-# source://shale-builder//lib/shale/builder/version.rb#5
+# pkg:gem/shale-builder#lib/shale/builder/version.rb:5
 Shale::Builder::VERSION = T.let(T.unsafe(nil), String)
 
 # Represents a value of a particular shale attribute.
 # Hold the value and a reference to the attribute definition.
 #
-# source://shale-builder//lib/shale/builder/value.rb#10
+# pkg:gem/shale-builder#lib/shale/builder/value.rb:10
 class Shale::Builder::Value
-  # source://shale-builder//lib/shale/builder/value.rb#24
+  # pkg:gem/shale-builder#lib/shale/builder/value.rb:24
   sig { params(attribute: ::Shale::Attribute, value: T.untyped).void }
   def initialize(attribute, value); end
 
   # Shale attribute definition
   #
-  #
-  # source://shale-builder//lib/shale/builder/value.rb#16
+  # pkg:gem/shale-builder#lib/shale/builder/value.rb:16
   sig { returns(::Shale::Attribute) }
   def attribute; end
 
   # Value of the attribute.
   #
-  #
-  # source://shale-builder//lib/shale/builder/value.rb#21
+  # pkg:gem/shale-builder#lib/shale/builder/value.rb:21
   sig { returns(T.untyped) }
   def value; end
 end
+
+# pkg:gem/shale-builder#lib/shale/builder.rb:50
+module Shale::Type; end
